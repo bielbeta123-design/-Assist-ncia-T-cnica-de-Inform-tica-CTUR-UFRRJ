@@ -1,0 +1,107 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column; /* deixa título + form em coluna */
+  color: #e0e0e0;
+
+  /* Fundo dark com radial-gradients */
+  background-color: #0f0f1a;
+  background-image: radial-gradient(circle at top left, rgba(91, 33, 182, 0.3), transparent 40%),
+                    radial-gradient(circle at bottom right, rgba(33, 150, 243, 0.2), transparent 40%);
+  background-attachment: fixed;
+}
+
+/* Título */
+header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #aaaaaa;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* Card do formulário */
+.form-wrap {
+  background: #151521;
+  padding: 32px 28px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  width: 100%;
+  max-width: 380px;
+}
+
+/* Formulário */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+label {
+  font-size: 13px;
+  color: #cccccc;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 12px;
+  background: #1e1e2f;
+  border: 1px solid #2a2a40;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #e0e0e0;
+  transition: all 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #7c4dff;
+  box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.4);
+}
+
+/* Textarea */
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* Botão */
+button[type="submit"] {
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #7c4dff;
+  color: #ffffff;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background: #6a3fe5;
+  transform: translateY(-2px);
+}
