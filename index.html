@@ -1,55 +1,86 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <link rel="stylesheet" href="style.css">
-  <title>A.T.E</title
-  
+  <title>A.T.I - Assistência Técnica de Informática</title>
 </head>
 <body>
+  <div class="logo-container">
+    <div class="logo-background"></div>
+    <div class="logo">
+      <img src="./img/image.png" alt="Logo ATI">
+    </div>
+  </div>
+  <div class="container">
+    <header>
+      <h1>Assistência Técnica de Informática</h1>
+    </header>
 
-  <header>
-    <h1>Assitencia do Titiu Erley</h1>
-  </header>
+    <p class="subtitle">Preencha os dados para abrir um chamado</p>
 
-  <p class="subtitle">Olá, insira os dados para o chamado</p>
+    <div class="form-wrap">
+      <form id="chamadoForm" action="#" method="post" autocomplete="off" aria-label="Formulário de chamado">
+        <div class="field">
+          <label for="utilizador">Utilizador:</label>
+          <input id="utilizador" name="utilizador" type="text" required>
+        </div>
 
-  <div class="form-wrap">
-    <form action="#" method="post" autocomplete="off" aria-label="Formulário de chamado">
-      <div class="field">
-        <label for="utilizador">Utilizador:</label>
-        <input id="utilizador" name="utilizador" type="text" required>
+        <div class="field">
+          <label for="email">Email:</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+
+        <div class="field">
+          <label for="setor">Setor:</label>
+          <input id="setor" name="setor" type="text" required>
+        </div>
+
+        <div class="field">
+          <label for="maquina">Máquina:</label>
+          <input id="maquina" name="maquina" type="text" required>
+        </div>
+
+        <div class="field">
+          <label for="horario">Horário Preferencial:</label>
+          <input id="horario" name="horario" type="time" required>
+        </div>
+
+        <div class="field">
+          <label for="patrimonio">Patrimônio:</label>
+          <input id="patrimonio" name="patrimonio" type="text" required>
+        </div>
+
+        <div class="field">
+          <label for="sintoma">Descrição do Problema:</label>
+          <textarea id="sintoma" name="sintoma" required></textarea>
+        </div>
+
+        <button type="submit">Enviar Chamado</button>
+      </form>
+    </div>
+
+    <div id="mensagem-sucesso" class="mensagem-sucesso hidden">
+      <div class="mensagem-conteudo">
+        <h2>✅ Chamado Enviado com Sucesso!</h2>
+        <p>Seu chamado foi registrado e em breve entraremos em contato.</p>
+        <button onclick="fecharMensagem()">Fechar</button>
       </div>
-
-      <div class="field">
-        <label for="email">Email:</label>
-        <input id="email" name="email" type="email" required>
-      </div>
-
-      <div class="field">
-        <label for="setor">Setor:</label>
-        <input id="setor" name="setor" type="text">
-      </div>
-
-      <div class="field">
-        <label for="maquina">Maquina:</label>
-        <input id="maquina" name="maquina" type="text">
-      </div>
-
-      <div class="field">
-        <label for="horario">Horário:</label>
-        <input id="horario" name="horario" type="text">
-      </div>
-
-      <div class="field">
-        <label for="sintoma">Sintoma:</label>
-        <textarea id="sintoma" name="sintoma"></textarea>
-      </div>
-
-      <button type="submit">Enviar</button>
-    </form>
+    </div>
   </div>
 
+  <script>
+    document.getElementById('chamadoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('mensagem-sucesso').classList.remove('hidden');
+      this.reset();
+    });
+
+    function fecharMensagem() {
+      document.getElementById('mensagem-sucesso').classList.add('hidden');
+    }
+  </script>
+  <script src="animations.js"></script>
 </body>
 </html>
